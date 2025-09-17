@@ -1,0 +1,137 @@
+<div class="container mt-4" *ngIf="currentUser">
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card bg-primary text-white">
+        <div class="card-body d-flex justify-content-between align-items-center">
+          <div>
+            <h2>Welcome back, {{currentUser.userName}}!</h2>
+            <p class="mb-0">Manage your real estate activities from your dashboard</p>
+          </div>
+          <i class="fas fa-user-circle fa-4x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-md-3 mb-3" *ngIf="currentUser.role === 'SELLER'"><div class="card text-center"><div class="card-body"><i class="fas fa-home fa-2x text-primary mb-2"></i><h4>{{myProperties.length}}</h4><p class="text-muted mb-0">My Properties</p></div></div></div>
+    <div class="col-md-3 mb-3"><div class="card text-center"><div class="card-body"><i class="fas fa-calendar fa-2x text-success mb-2"></i><h4>{{myBookings.length}}</h4><p class="text-muted mb-0">{{currentUser.role === 'BUYER' ? 'My Visits' : 'Scheduled Visits'}}</p></div></div></div>
+    <div class="col-md-3 mb-3"><div class="card text-center"><div class="card-body"><i class="fas fa-envelope fa-2x text-info mb-2"></i><h4>{{myInquiries.length}}</h4><p class="text-muted mb-0">{{currentUser.role === 'BUYER' ? 'My Inquiries' : 'Received Inquiries'}}</p></div></div></div>
+    <div class="col-md-3 mb-3" *ngIf="currentUser.role === 'ADMIN'"><div class="card text-center"><div class="card-body"><i class="fas fa-dollar-sign fa-2x text-warning mb-2"></i><h4>₹{{totalRevenue | number}}</h4><p class="text-muted mb-0">Total Revenue</p></div></div></div>
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card"><div class="card-body">
+        <h5 class="card-title">Quick Actions</h5>
+        <div class="row">
+          <div class="col-md-3 mb-2" *ngIf="currentUser.role === 'SELLER'"><a routerLink="/add-property" class="btn btn-primary w-100"><i class="fas fa-plus"></i> Add Property</a></div>
+          <div class="col-md-3 mb-2" *ngIf="currentUser.role === 'ADMIN'"><a routerLink="/admin/properties" class="btn btn-primary w-100"><i class="fas fa-cogs"></i> Manage Properties</a></div>
+          <div class="col-md-3 mb-2" *ngIf="currentUser.role === 'ADMIN'"><a routerLink="/admin/users" class="btn btn-outline-primary w-100"><i class="fas fa-users"></i> Manage Users</a></div>
+          <div class="col-md-3 mb-2"><a routerLink="/properties" class="btn btn-outline-primary w-100"><i class="fas fa-search"></i> Browse Properties</a></div>
+          <div class="col-md-3 mb-2"><a routerLink="/profile" class="btn btn-outline-secondary w-100"><i class="fas fa-user"></i> Edit Profile</a></div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- My Properties Preview -->
+  <div class="row mb-4" *ngIf="(currentUser.role === 'SELLER' || currentUser.role === 'ADMIN') && myProperties.length > 0">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h5 class="mb-0">{{currentUser.role === 'ADMIN' ? 'All Properties' : 'My Properties'}}</h5>
+          <div>
+            <a routerLink="/my-properties" class="btn btn-sm btn-outline-primary me-2" *ngIf="currentUser.role === 'SELLER'">View All</a>
+            <a routerLink="/properties" class="btn btn-sm btn-outline-primary me-2" *ngIf="currentUser.role === 'ADMIN'">View All</a>
+            <a routerLink="/add-property" class="btn btn-sm btn-primary">Add New</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-6 mb-3" *ngFor="let property of myProperties.slice(0, 4)">
+              <div class="card">
+                <div class="row g-0">
+                  <div class="col-4">
+                    <img [src]="property.images[0] || 'https://via.placeholder.com/150x100'" class="img-fluid rounded-start h-100" [alt]="property.title" style="object-fit: cover;">
+                  </div>
+                  <div class="col-8">
+                    <div class="card-body p-2">
+                      <h6 class="card-title">{{property.title}}</h6>
+                      <p class="card-text small text-muted">{{property.location}}</p>
+                      <div class="d-flex justify-content-between align-items-center mb-2">
+                        <strong class="text-primary">₹{{property.price | number}}</strong>
+                        <span class="badge" [class]="getStatusBadgeClass(property.status)">{{property.status}}</span>
+                      </div>
+                      <div class="d-flex gap-1">
+                        <button class="btn btn-sm btn-primary" (click)="editProperty(property.propertyId || property.propertyID)"><i class="fas fa-edit"></i> Edit</button>
+                        <button class="btn btn-sm btn-danger" (click)="deleteProperty(property.propertyId || property.propertyID)"><i class="fas fa-trash"></i> Delete</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Inquiries Preview -->
+  <div class="row mb-4" *ngIf="myInquiries.length > 0">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h5 class="mb-0">Recent Inquiries</h5>
+          <a routerLink="/inquiries" class="btn btn-sm btn-outline-primary">View All</a>
+        </div>
+        <div class="card-body" style="max-height: 300px; overflow-y: auto;">
+          <div class="table-responsive">
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th>Inquiry ID</th>
+                  <th>Property</th>
+                  <th>User</th>
+                  <th>Message</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let iq of myInquiries.slice(0,5)">
+                  <td>{{iq.inquiryId}}</td>
+                  <td>{{iq.propertyId}}</td>
+                  <td>{{iq.userId}}</td>
+                  <td class="text-truncate" style="max-width: 240px;">{{iq.message}}</td>
+                  <td>{{iq.status || 'Pending'}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Bookings -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h5 class="mb-0">Recent {{currentUser.role === 'BUYER' ? 'Visits' : 'Scheduled Visits'}}</h5>
+          <a routerLink="/bookings" class="btn btn-sm btn-outline-primary">View All</a>
+        </div>
+        <div class="card-body" style="max-height: 300px; overflow-y: auto;">
+          <div *ngIf="myBookings.length === 0" class="text-center py-4"><i class="fas fa-calendar fa-3x text-muted mb-3"></i><p class="text-muted">No visits scheduled yet.</p></div>
+          <div class="table-responsive" *ngIf="myBookings.length > 0">
+            <table class="table table-hover">
+              <thead><tr><th>Property</th><th>Date</th><th>Status</th></tr></thead>
+              <tbody><tr *ngFor="let booking of myBookings.slice(0, 5)"><td>Property #{{booking.propertyId}}</td><td>{{booking.date | date}}</td><td>{{booking.status || 'Pending'}}</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

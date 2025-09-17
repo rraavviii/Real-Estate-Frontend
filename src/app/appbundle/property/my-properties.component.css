@@ -1,0 +1,13 @@
+.property-card img.card-img-top {
+  height: 200px;
+  object-fit: cover;
+}
+
+.property-card {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.property-card .badge {
+  border-radius: 8px;
+} 

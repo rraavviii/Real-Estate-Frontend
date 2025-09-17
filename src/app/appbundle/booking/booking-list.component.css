@@ -1,0 +1,17 @@
+.booking-item .card {
+  border-left: 4px solid #28a745;
+  transition: transform 0.2s ease;
+}
+
+.booking-item .card:hover {
+  transform: translateX(5px);
+}
+
+.badge {
+  font-size: 0.75rem;
+}
+
+.btn-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+} 

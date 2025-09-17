@@ -1,0 +1,46 @@
+.hero-section {
+  background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+  padding: 3rem 0;
+}
+
+.search-box {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.property-card {
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.property-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+.property-card img {
+  height: 250px;
+  object-fit: cover;
+}
+
+.min-vh-75 {
+  min-height: 75vh;
+}
+
+.form-select option {
+  padding: 12px 16px;
+  margin: 4px 0;
+  background-color: #fff;
+  color: #333;
+  border-bottom: 1px solid #eee;
+}
+
+.form-select option:hover {
+  background-color: #f8f9fa;
+} 

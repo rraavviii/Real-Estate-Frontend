@@ -1,0 +1,12 @@
+.history-item .card {
+  border-left: 4px solid #007bff;
+  transition: transform 0.2s ease;
+}
+
+.history-item .card:hover {
+  transform: translateX(5px);
+}
+
+.badge {
+  font-size: 0.75rem;
+} 

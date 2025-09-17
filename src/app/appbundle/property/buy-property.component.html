@@ -1,0 +1,24 @@
+<div class="modal fade" id="buyModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Purchase Property</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div class="text-center mb-4">
+          <h4>{{property?.title}}</h4>
+          <h3 class="text-primary">₹{{property?.price | number}}</h3>
+        </div>
+        <div *ngIf="!processing && !paymentSuccess" class="alert alert-info"><i class="fas fa-info-circle me-2"></i>Click "Buy Now" to proceed to secure payment page</div>
+        <div *ngIf="processing" class="text-center"><div class="spinner-border text-primary" role="status"></div><p class="mt-2">Processing payment...</p></div>
+        <div *ngIf="paymentSuccess" class="text-center text-success"><i class="fas fa-check-circle fa-3x mb-3"></i><h4>Payment Successful!</h4><p>You have successfully purchased this property.</p></div>
+        <div *ngIf="error" class="alert alert-danger">{{error}}</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" (click)="buyProperty()" [disabled]="processing || paymentSuccess">
+          <i class="fas fa-credit-card me-2"></i>
+          {{processing ? 'Processing...' : 'Buy Now'}}
+        </button>
+      </div>
+    </div>
+  </div>
+</div> 

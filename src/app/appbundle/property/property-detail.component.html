@@ -1,0 +1,83 @@
+<div class="container mt-4" *ngIf="property">
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card">
+        <div class="row g-0">
+          <div class="col-md-8">
+            <div id="propertyCarousel" class="carousel slide" data-bs-ride="carousel">
+              <div class="carousel-inner">
+                <div class="carousel-item" [class.active]="i === 0" *ngFor="let image of property.images || []; let i = index">
+                  <img [src]="image" class="d-block w-100" [alt]="property.title" style="height: 400px; object-fit: cover;">
+                </div>
+                <div class="carousel-item active" *ngIf="!property.images || property.images.length === 0">
+                  <img src="https://via.placeholder.com/800x400" class="d-block w-100" [alt]="property.title">
+                </div>
+              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#propertyCarousel" data-bs-slide="prev" *ngIf="property.images && property.images.length > 1">
+                <span class="carousel-control-prev-icon"></span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#propertyCarousel" data-bs-slide="next" *ngIf="property.images && property.images.length > 1">
+                <span class="carousel-control-next-icon"></span>
+              </button>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card-body h-100 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="badge bg-primary">{{property.type}}</span>
+                <span class="badge" [class]="getStatusBadgeClass(property.status)">{{property.status}}</span>
+              </div>
+              <h2 class="text-primary mb-3">₹{{property.price | number}}</h2>
+              <div class="row text-center mb-4">
+                <div class="col-4"><div class="border rounded p-2"><i class="fas fa-bed fa-2x text-primary"></i><div class="mt-1"><strong>{{property.bedrooms}}</strong></div><small class="text-muted">Bedrooms</small></div></div>
+                <div class="col-4"><div class="border rounded p-2"><i class="fas fa-bath fa-2x text-primary"></i><div class="mt-1"><strong>{{property.bathrooms}}</strong></div><small class="text-muted">Bathrooms</small></div></div>
+                <div class="col-4"><div class="border rounded p-2"><i class="fas fa-ruler-combined fa-2x text-primary"></i><div class="mt-1"><strong>{{property.size}}</strong></div><small class="text-muted">Sq Ft</small></div></div>
+              </div>
+              <div class="mt-auto">
+                <button class="btn btn-primary w-100 mb-2" (click)="showInquiryModal = true" *ngIf="currentUser">
+                  <i class="fas fa-envelope"></i> Send Inquiry
+                </button>
+                <button class="btn btn-outline-primary w-100 mb-2" (click)="showBookingModal = true" *ngIf="currentUser">
+                  <i class="fas fa-calendar"></i> Schedule Visit
+                </button>
+                <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#buyModal" *ngIf="currentUser && property.status !== 'SOLD'">
+                  <i class="fas fa-shopping-cart"></i> Buy Now
+                </button>
+                <button class="btn btn-secondary w-100" disabled *ngIf="property.status === 'SOLD'">
+                  <i class="fas fa-check"></i> Sold Out
+                </button>
+                <div *ngIf="!currentUser" class="text-center">
+                  <p class="text-muted">Please <a routerLink="/login">login</a> to contact seller</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-8">
+      <div class="card mb-4"><div class="card-body"><h3>{{property.title}}</h3><p class="text-muted mb-3"><i class="fas fa-map-marker-alt"></i> {{property.location}}</p></div></div>
+    </div>
+    <div class="col-md-4">
+      <div class="card"><div class="card-body"><h5>Property Information</h5><table class="table table-borderless"><tr><td><strong>Property ID:</strong></td><td>{{property.propertyId || property.propertyID}}</td></tr><tr><td><strong>Type:</strong></td><td>{{property.type}}</td></tr><tr><td><strong>Status:</strong></td><td><span class="badge" [class]="getStatusBadgeClass(property.status)">{{property.status}}</span></td></tr><tr><td><strong>Size:</strong></td><td>{{property.size}} sq ft</td></tr><tr><td><strong>Bedrooms:</strong></td><td>{{property.bedrooms}}</td></tr><tr><td><strong>Bathrooms:</strong></td><td>{{property.bathrooms}}</td></tr></table></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" [class.show]="showInquiryModal" [style.display]="showInquiryModal ? 'block' : 'none'" *ngIf="showInquiryModal">
+  <div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">Send Inquiry</h5><button type="button" class="btn-close" (click)="showInquiryModal = false"></button></div><div class="modal-body"><form (ngSubmit)="sendInquiry()"><div class="mb-3"><label class="form-label">Your Message</label><textarea class="form-control" rows="4" [(ngModel)]="inquiryMessage" name="message" placeholder="I'm interested in this property. Please provide more details..." required></textarea></div><div class="d-flex justify-content-end gap-2"><button type="button" class="btn btn-secondary" (click)="showInquiryModal = false">Cancel</button><button type="submit" class="btn btn-primary" [disabled]="!inquiryMessage">Send Inquiry</button></div></form></div></div></div>
+</div>
+
+<div class="modal fade" [class.show]="showBookingModal" [style.display]="showBookingModal ? 'block' : 'none'" *ngIf="showBookingModal">
+  <div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">Schedule Property Visit</h5><button type="button" class="btn-close" (click)="showBookingModal = false"></button></div><div class="modal-body"><form (ngSubmit)="scheduleVisit()"><div class="mb-3"><label class="form-label">Preferred Date</label><input type="date" class="form-control" [(ngModel)]="visitDate" name="date" required></div><div class="mb-3"><label class="form-label">Preferred Time</label><select class="form-select" [(ngModel)]="visitTime" name="time" required><option value="">Select time</option><option value="09:00">9:00 AM</option><option value="10:00">10:00 AM</option><option value="11:00">11:00 AM</option><option value="14:00">2:00 PM</option><option value="15:00">3:00 PM</option><option value="16:00">4:00 PM</option></select></div><div class="mb-3"><label class="form-label">Notes (Optional)</label><textarea class="form-control" rows="3" [(ngModel)]="visitNotes" name="notes" placeholder="Any special requirements or questions..."></textarea></div><div class="d-flex justify-content-end gap-2"><button type="button" class="btn btn-secondary" (click)="showBookingModal = false">Cancel</button><button type="submit" class="btn btn-primary" [disabled]="!visitDate || !visitTime">Schedule Visit</button></div></form></div></div></div>
+</div>
+
+<div *ngIf="!property && !error" class="text-center py-5"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div><p class="mt-2">Loading property details...</p></div>
+<div *ngIf="error" class="container mt-4"><div class="alert alert-danger text-center"><i class="fas fa-exclamation-triangle fa-2x mb-3"></i><h4>Property Not Found</h4><p>The property you're looking for doesn't exist or has been removed.</p><a routerLink="/properties" class="btn btn-primary">Browse Properties</a></div></div>
+
+<app-buy-property [property]="property"></app-buy-property>
+<app-inquiry-form [propertyId]="property?.propertyId || 0"></app-inquiry-form>
+<app-booking-form [propertyId]="property?.propertyId || 0" [sellerId]="property?.sellerId || 1"></app-booking-form> 

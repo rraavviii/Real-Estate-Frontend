@@ -1,0 +1,62 @@
+<nav class="navbar navbar-expand-lg navbar-dark app-navbar sticky-top">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/">
+      <i class="fas fa-home me-2"></i>JustHomes
+    </a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/properties" routerLinkActive="active">Properties</a>
+        </li>
+        <li class="nav-item dropdown" *ngIf="currentUser?.role === 'ADMIN'">
+          <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown">
+            Admin
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" routerLink="/add-property">Add Property</a></li>
+            <li><a class="dropdown-item" routerLink="/admin/properties">Manage Properties</a></li>
+            <li><a class="dropdown-item" routerLink="/admin/users">Manage Users</a></li>
+          </ul>
+        </li>
+        <li class="nav-item" *ngIf="currentUser?.role === 'SELLER'">
+          <a class="nav-link" routerLink="/add-property" routerLinkActive="active">Add Property</a>
+        </li>
+        <li class="nav-item" *ngIf="currentUser">
+          <a class="nav-link" routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+        </li>
+        <li class="nav-item" *ngIf="currentUser">
+          <a class="nav-link" routerLink="/search-history" routerLinkActive="active">Search History</a>
+        </li>
+        <li class="nav-item" *ngIf="currentUser?.role === 'BUYER'">
+          <a class="nav-link" routerLink="/wishlist" routerLinkActive="active">
+            <i class="fas fa-heart me-1"></i>Wishlist
+          </a>
+        </li>
+      </ul>
+      
+      <ul class="navbar-nav">
+        <li class="nav-item" *ngIf="!currentUser">
+          <a class="nav-link" routerLink="/login">Login</a>
+        </li>
+        <li class="nav-item" *ngIf="!currentUser">
+          <a class="nav-link" routerLink="/register">Register</a>
+        </li>
+        <li class="nav-item dropdown" *ngIf="currentUser">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+            <i class="fas fa-user me-1"></i>{{currentUser.userName}}
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" routerLink="/profile">Profile</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#" (click)="logout()">Logout</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav> 

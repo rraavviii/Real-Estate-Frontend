@@ -1,0 +1,66 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-header">
+          <h4>Secure Payment</h4>
+        </div>
+        <div class="card-body">
+          <div *ngIf="property && transaction">
+            <div class="row mb-4">
+              <div class="col-md-6">
+                <h5>Property Details</h5>
+                <p><strong>Title:</strong> {{property.title}}</p>
+                <p><strong>Location:</strong> {{property.location}}</p>
+                <p><strong>Amount:</strong> ₹{{transaction.amount | number}}</p>
+              </div>
+              <div class="col-md-6">
+                <h5>Payment Information</h5>
+                <p><strong>Transaction ID:</strong> {{transaction.transactionId}}</p>
+                <p><strong>Status:</strong>
+                  <span class="badge" [class]="getStatusBadgeClass(transaction.paymentStatus)">
+                    {{transaction.paymentStatus}}
+                  </span>
+                </p>
+              </div>
+            </div>
+
+            <div *ngIf="transaction.paymentStatus === 'PENDING' && property?.status !== 'SOLD'">
+              <div class="alert alert-info mb-3">
+                <i class="fas fa-info-circle me-2"></i>
+                <strong>Test Mode:</strong> Use card 4242 4242 4242 4242, any future expiry, any CVC
+              </div>
+              <form id="payment-form" autocomplete="off" aria-autocomplete="none" data-lpignore="true" data-form-type="card">
+                <div class="mb-3">
+                  <label class="form-label">Card Information</label>
+                  <div id="card-element" class="form-control" style="padding: 12px; min-height: 40px;" autocomplete="off" aria-autocomplete="none" data-lpignore="true"></div>
+                </div>
+                <div id="card-errors" role="alert" class="text-danger mb-3"></div>
+                <div class="text-center">
+                  <button type="submit" class="btn btn-success btn-lg" [disabled]="isProcessing">
+                    <span *ngIf="isProcessing" class="spinner-border spinner-border-sm me-2"></span>
+                    {{isProcessing ? 'Processing...' : 'Pay Now'}}
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div *ngIf="property?.status === 'SOLD'" class="alert alert-warning text-center">
+              <i class="fas fa-exclamation-triangle fa-2x mb-2"></i>
+              <h5>Property Already Sold</h5>
+              <p>This property is no longer available.</p>
+            </div>
+
+            <div class="alert alert-success text-center" *ngIf="transaction.paymentStatus === 'COMPLETED'">
+              <i class="fas fa-check-circle fa-2x mb-2"></i>
+              <h5>Payment Successful!</h5>
+              <p>Your payment has been processed successfully.</p>
+            </div>
+          </div>
+
+          <div *ngIf="errorMessage" class="alert alert-danger">{{errorMessage}}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

@@ -1,0 +1,116 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-header"><h4>{{isEditMode ? 'Edit Property' : 'Add New Property'}}</h4></div>
+        <div class="card-body">
+          <form (ngSubmit)="onSubmit()" #propertyForm="ngForm">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label class="form-label">Property Title *</label>
+                  <input type="text" class="form-control" name="title" [(ngModel)]="property.title" required #title="ngModel">
+                  <div *ngIf="title.invalid && title.touched" class="text-danger small">Property title is required</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label class="form-label">Property Type *</label>
+                  <select class="form-select" name="type" [(ngModel)]="property.type" required #type="ngModel">
+                    <option value="">Select Type</option>
+                    <option value="HOUSE">House</option>
+                    <option value="APARTMENT">Apartment</option>
+                    <option value="CONDO">Condo</option>
+                    <option value="VILLA">Villa</option>
+                    <option value="COMMERCIAL">Commercial</option>
+                  </select>
+                  <div *ngIf="type.invalid && type.touched" class="text-danger small">Property type is required</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Location *</label>
+              <input type="text" class="form-control" name="location" [(ngModel)]="property.location" required #location="ngModel" placeholder="Enter full address">
+              <div *ngIf="location.invalid && location.touched" class="text-danger small">Location is required</div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <label class="form-label">Price (₹) *</label>
+                  <input type="number" class="form-control" name="price" [(ngModel)]="property.price" required min="0" #price="ngModel">
+                  <div *ngIf="price.invalid && price.touched" class="text-danger small">Valid price is required</div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <label class="form-label">Size (sq ft) *</label>
+                  <input type="number" class="form-control" name="size" [(ngModel)]="property.size" required min="1" #size="ngModel">
+                  <div *ngIf="size.invalid && size.touched" class="text-danger small">Size is required</div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <label class="form-label">Status *</label>
+                  <select class="form-select" name="status" [(ngModel)]="property.status" required #status="ngModel">
+                    <option value="">Select Status</option>
+                    <option value="AVAILABLE">Available</option>
+                    <option value="PENDING">Pending</option>
+                    <option value="SOLD">Sold</option>
+                    <option value="RENTED">Rented</option>
+                  </select>
+                  <div *ngIf="status.invalid && status.touched" class="text-danger small">Status is required</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label class="form-label">Bedrooms *</label>
+                  <input type="number" class="form-control" name="bedrooms" [(ngModel)]="property.bedrooms" required min="0" #bedrooms="ngModel">
+                  <div *ngIf="bedrooms.invalid && bedrooms.touched" class="text-danger small">Number of bedrooms is required</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label class="form-label">Bathrooms *</label>
+                  <input type="number" class="form-control" name="bathrooms" [(ngModel)]="property.bathrooms" required min="0" step="0.5" #bathrooms="ngModel">
+                  <div *ngIf="bathrooms.invalid && bathrooms.touched" class="text-danger small">Number of bathrooms is required</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Property Images</label>
+              <input type="file" class="form-control" multiple accept="image/*" (change)="onImageSelect($event)">
+              <small class="form-text text-muted">Images are shown for preview and not sent inline to the server.</small>
+            </div>
+
+            <div class="row" *ngIf="selectedImagePreviews.length">
+              <div class="col-4 mb-3" *ngFor="let img of selectedImagePreviews; let i = index">
+                <div class="position-relative">
+                  <img [src]="img" class="img-fluid rounded" style="height: 120px; width: 100%; object-fit: cover;">
+                  <button type="button" class="btn btn-sm btn-danger position-absolute top-0 end-0 m-1" (click)="removeImage(i)">
+                    <i class="fas fa-times"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div *ngIf="errorMessage" class="alert alert-danger">{{errorMessage}}</div>
+
+            <div class="d-flex justify-content-between">
+              <button type="button" class="btn btn-secondary" (click)="goBack()">Cancel</button>
+              <button type="submit" class="btn btn-primary" [disabled]="propertyForm.invalid || isLoading">
+                <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+                {{isEditMode ? 'Update Property' : 'Add Property'}}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

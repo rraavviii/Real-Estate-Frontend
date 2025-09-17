@@ -1,0 +1,20 @@
+.property-card {
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.property-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+.property-card img {
+  height: 250px;
+  object-fit: cover;
+}
+
+.btn-outline-primary.btn-sm {
+  border-radius: 8px;
+} 

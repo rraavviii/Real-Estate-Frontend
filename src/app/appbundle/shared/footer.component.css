@@ -1,0 +1,6 @@
+.bg-dark {
+  background-color: #1f1f29 !important;
+}
+.footer a:hover {
+  text-decoration: underline;
+} 

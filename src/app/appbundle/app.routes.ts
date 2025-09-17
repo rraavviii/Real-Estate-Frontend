@@ -1,0 +1,39 @@
+import { Routes } from '@angular/router';
+import { HomeComponent } from './property/home.component';
+import { PropertyListComponent } from './property/property-list.component';
+import { PropertyDetailComponent } from './property/property-detail.component';
+import { PropertyFormComponent } from './property/property-form.component';
+import { WishlistComponent } from './property/wishlist.component';
+import { MyPropertiesComponent } from './property/my-properties.component';
+import { SearchHistoryComponent } from './search-history/search-history.component';
+import { BookingListComponent } from './booking/booking-list.component';
+import { InquiryListComponent } from './inquiry/inquiry-list.component';
+import { PaymentComponent } from './payment/payment.component';
+import { StripePaymentComponent } from './payment/stripe-payment.component';
+import { DashboardComponent } from './dashboard/dashboard.component';
+import { AdminUsersComponent } from './dashboard/admin-users.component';
+import { AdminPropertiesComponent } from './dashboard/admin-properties.component';
+import { ProfileComponent } from './profile/profile.component';
+import { LoginComponent } from './auth/login.component';
+import { RegisterComponent } from './auth/register.component';
+
+export const routes: Routes = [
+  { path: '', component: HomeComponent },
+  { path: 'properties', component: PropertyListComponent },
+  { path: 'property/:id', component: PropertyDetailComponent },
+  { path: 'add-property', component: PropertyFormComponent },
+  { path: 'edit-property/:id', component: PropertyFormComponent },
+  { path: 'wishlist', component: WishlistComponent },
+  { path: 'my-properties', component: MyPropertiesComponent },
+  { path: 'search-history', component: SearchHistoryComponent },
+  { path: 'bookings', component: BookingListComponent },
+  { path: 'inquiries', component: InquiryListComponent },
+  { path: 'payment/:id', component: StripePaymentComponent },
+  { path: 'dashboard', component: DashboardComponent },
+  { path: 'admin/users', component: AdminUsersComponent },
+  { path: 'admin/properties', component: AdminPropertiesComponent },
+  { path: 'profile', component: ProfileComponent },
+  { path: 'login', component: LoginComponent },
+  { path: 'register', component: RegisterComponent },
+  { path: '**', redirectTo: '' }
+]; 
